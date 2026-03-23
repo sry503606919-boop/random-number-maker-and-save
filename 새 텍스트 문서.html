@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>随机两数生成器</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .numbers {
+      font-size: 28px;
+      margin: 20px 0;
+      font-weight: bold;
+      color: #333;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .generate {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .save {
+      background-color: #007bff;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    .history {
+      margin-top: 20px;
+      text-align: left;
+      max-height: 150px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f9f9f9;
+    }
+
+    .history-item {
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>随机两数生成器</h1>
+
+  <div class="numbers" id="numbers">-- , --</div>
+
+  <button class="generate" onclick="generateNumbers()">生成</button>
+  <button class="save" onclick="saveNumbers()">保存</button>
+
+  <div class="history" id="history">
+    <strong>已保存记录：</strong>
+  </div>
+</div>
+
+<script>
+  let currentNumbers = "";
+
+  function generateNumbers() {
+    let num1 = Math.floor(Math.random() * 100) + 1;
+    let num2 = Math.floor(Math.random() * 100) + 1;
+    currentNumbers = num1 + " , " + num2;
+    document.getElementById("numbers").innerText = currentNumbers;
+  }
+
+  function saveNumbers() {
+    if (!currentNumbers) {
+      alert("请先生成数字！");
+      return;
+    }
+
+    let historyDiv = document.getElementById("history");
+    let item = document.createElement("div");
+    item.className = "history-item";
+    item.innerText = currentNumbers;
+    historyDiv.appendChild(item);
+  }
+</script>
+
+</body>
+</html>
